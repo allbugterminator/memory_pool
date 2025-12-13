@@ -45,7 +45,7 @@ void FixedMemoryPool::deallocate(void* ptr) {
         return;
     }
 
-    std::cout << "ptr: " << ptr << ", deallocate." << std::endl;
+    // std::cout << "ptr: " << ptr << ", deallocate." << std::endl;
 
     *reinterpret_cast<char**>(ptr) = m_freeList;
     m_freeList = static_cast<char*>(ptr);

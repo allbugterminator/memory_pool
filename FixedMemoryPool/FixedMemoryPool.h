@@ -3,6 +3,7 @@
 
 #include <memory>
 #include <iostream>
+#include <mutex>
 
 class FixedMemoryPool {
 public:
@@ -25,6 +26,7 @@ private:
     size_t m_blockCount;
     char* m_rawMemory = nullptr;  // 指向申请的大块内存的起始位置
     char* m_freeList = nullptr;   // 空闲链表的头指针
+    std::mutex poolMutex; // 保护整个内存池的互斥锁
 
 };
 

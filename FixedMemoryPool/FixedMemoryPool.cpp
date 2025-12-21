@@ -33,6 +33,8 @@ void* FixedMemoryPool::allocate() {
         return nullptr;
     }
 
+    std::lock_guard<std::mutex> lock(poolMutex); // 加锁
+
     // 从空闲链表头部取出一块
     void* result = m_freeList;
     // 将头指针指向下一个空闲块
@@ -44,6 +46,8 @@ void FixedMemoryPool::deallocate(void* ptr) {
     if (ptr == nullptr) {
         return;
     }
+
+    std::lock_guard<std::mutex> lock(poolMutex); // 加锁
 
     // std::cout << "ptr: " << ptr << ", deallocate." << std::endl;
 

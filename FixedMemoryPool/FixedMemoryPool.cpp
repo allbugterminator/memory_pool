@@ -29,11 +29,11 @@ FixedMemoryPool::~FixedMemoryPool() {
 }
 
 void* FixedMemoryPool::allocate() {
+    std::lock_guard<std::mutex> lock(poolMutex); // 加锁
+
     if (m_freeList == nullptr) {
         return nullptr;
     }
-
-    std::lock_guard<std::mutex> lock(poolMutex); // 加锁
 
     // 从空闲链表头部取出一块
     void* result = m_freeList;
